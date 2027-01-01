@@ -139,9 +139,10 @@ body #toast,body.nodock #toast{left:12px;right:12px;top:max(12px,env(safe-area-i
 /* 짧은 창: 아래가 음악 창에 덮여도 되도록 중요한 것을 위쪽에 고정 크기로 모은다. */
 @media(max-width:640px) and (max-height:620px){#home,#home[hidden]{grid-template-rows:minmax(0,128px) 80px 64px 84px;align-content:start}#quick{grid-row:3}#mapcard{grid-row:4}body:not(.typing) #music{display:none}}
 @media(min-width:481px) and (max-width:640px) and (max-height:620px){#home,#home[hidden]{grid-template-rows:minmax(0,204px) 76px 84px}#speed{grid-column:1/5}#head{grid-column:1/5;grid-row:1}.places{grid-row:1;grid-column:5/7;grid-template-columns:1fr}#quick{grid-row:2}#mapcard{grid-row:3}}
-@media(max-width:640px) and (max-height:460px){body:not(.typing) #mapcard{display:none}#home,#home[hidden]{grid-template-rows:minmax(0,128px) 80px 64px}
+@media(max-width:640px) and (max-height:425px){body:not(.typing) #mapcard{display:none}#home,#home[hidden]{grid-template-rows:minmax(0,128px) 80px 64px}}
+@media(max-width:640px) and (max-height:460px){
 #picktools{grid-auto-flow:column;gap:10px;top:12px;right:12px}.round{width:52px;height:52px;font-size:26px}#pick .credit{top:72px;left:12px}#pick .net{top:104px;left:12px}#pickbar{padding:10px;bottom:12px}#pickbar p{display:none}#pickbar button{min-height:56px}}
-@media(min-width:481px) and (max-width:640px) and (max-height:460px){#home,#home[hidden]{grid-template-rows:minmax(0,204px) 76px}}
+@media(min-width:481px) and (max-width:640px) and (max-height:425px){#home,#home[hidden]{grid-template-rows:minmax(0,204px) 76px}}
 @media(max-width:480px) and (max-height:310px){#quick{display:none}#home,#home[hidden]{grid-template-rows:minmax(0,1fr) 68px}}
 @media(prefers-reduced-transparency:reduce){:root{--glass:#1c212c;--solid:#1c212c}[data-theme=light]{--glass:#fff;--solid:#fff}}
 </style>
