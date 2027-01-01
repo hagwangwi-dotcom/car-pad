@@ -116,26 +116,33 @@ dialog h2{font-size:28px;margin-bottom:16px}
 .nodock #toast{left:max(20px,env(safe-area-inset-left));top:calc(max(20px,env(safe-area-inset-top)) + 122px)}
 @media(max-width:820px){.nodock #apps{padding-top:84px}.nodock #toast{left:12px}#show{left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}#hide{width:66px;height:52px}}
 @media(max-height:700px){#hide{width:64px;height:48px}}
-#head,#quick{display:none}
-/* 좁은 창: 네이버지도 창 옆에 둘 때. 지도는 빼고, 창이 짧아지면 덜 급한 버튼부터 숨긴다. */
-@media(max-width:480px){
-body{padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+#head,#quick,#bigclock{display:none}
+/* 좁은 창: 네이버지도 창 옆에 둘 때. 지도는 빼고, 속도를 못 받으면 그 자리에 시계를 크게 보여준다.
+   왼쪽 위에는 아이패드의 창 버튼(⋯)이 겹치므로 글자를 두지 않는다. */
+@media(max-width:640px){
+body{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
 body:not(.picking) #tiles,.dock,body #show,body.nodock #show,#apps,#mapcard>:not(#find){display:none!important}
-#home,#home[hidden]{display:flex!important;flex-direction:column;gap:14px}
-#head{display:flex;align-items:center;justify-content:space-between;padding:0 8px;height:44px;flex:none}#head b{font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
-#gps3{font-size:18px;color:var(--sub);height:44px;padding:0 4px}#gps3.bad{color:var(--warn);font-weight:600}#gps3.off{background:var(--accent);color:var(--on);border-radius:16px;padding:0 16px;font-weight:600}
-#speed{order:1;flex:1;min-height:0;container-type:size;overflow:hidden}#speed #kmh{font-size:min(140px,36cqw,58cqh)}#speed.none #kmh{font-size:min(64px,40cqh)}
-.places{order:2;gap:14px;flex:none}.place{height:96px}
-#music{order:3;flex:none;flex-direction:row;align-items:center;justify-content:flex-start;padding:18px}
-#quick{order:4;flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#quick a{height:76px;display:grid;place-items:center;font-size:19px;font-weight:600;border-radius:24px;background:var(--solid)}
-#mapcard{order:5;position:static;flex:none}#find{position:static}#search{height:84px;padding:10px}#search .btn{padding:0 20px}#search input{padding:0 12px}
-body:not(.typing) #recent{display:none}#recent{flex-wrap:wrap}#recent button:not(.x){max-width:100%}.typing #home{justify-content:flex-start}.typing #speed,.typing .places,.typing #music,.typing #quick{display:none}
+#home,#home[hidden]{display:grid!important;position:relative;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr) 96px 104px 76px 84px;gap:12px}
+#speed,.places,#music,#mapcard{grid-column:1/7}
+#speed{grid-row:1;container-type:size;overflow:hidden;gap:6px}#speed #kmh{font-size:min(140px,34cqw,52cqh)}
+#speed:not(.none){padding-top:34px}#speed #kmh{line-height:.9}#speed.none #kmh,#speed.none #unit{display:none}#speed.none #bigclock{display:block;font-size:min(120px,27cqw,56cqh);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#head{display:flex;align-items:center;gap:10px;position:absolute;right:14px;top:8px;height:36px;z-index:2;font-size:18px}#head b{font-variant-numeric:tabular-nums}#home:has(#speed.none) #head b{display:none}
+#gps3{font-size:16px;color:var(--sub);height:36px}#gps3.bad{color:var(--warn);font-weight:600}#gps3.off{background:var(--accent);color:var(--on);border-radius:14px;padding:0 14px;font-weight:600}
+.places{grid-row:2;gap:12px}.place{height:auto}
+#music{grid-row:3;flex-direction:row;align-items:center;justify-content:flex-start;padding:16px}
+#quick{grid-row:4;grid-column:1/7;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#quick a{display:grid;place-items:center;font-size:19px;font-weight:600;border-radius:24px;background:var(--solid)}
+#mapcard{grid-row:5;position:static}#find{position:static}#search{height:84px;padding:10px}#search .btn{padding:0 20px}#search input{padding:0 12px}
+body:not(.typing) #recent{display:none}#recent{flex-wrap:wrap}#recent button:not(.x){max-width:100%}
+.typing #home{display:block!important;padding-top:44px}.typing #speed,.typing .places,.typing #music,.typing #quick{display:none}
 body #toast,body.nodock #toast{left:12px;right:12px;top:max(12px,env(safe-area-inset-top));font-size:17px;justify-content:space-between;z-index:6}
 }
-@media(max-width:480px) and (max-height:640px){#quick,body:not(.typing) #mapcard{display:none}#speed{flex-direction:row;align-items:baseline;align-content:center;flex-wrap:wrap;gap:12px}#speed #kmh{font-size:min(140px,32cqw,74cqh)}.place{height:84px}}
-@media(max-width:480px) and (max-height:460px){#music{display:none}
+/* 짧은 창: 아래가 음악 창에 덮여도 되도록 중요한 것을 위쪽에 고정 크기로 모은다. */
+@media(max-width:640px) and (max-height:620px){#home,#home[hidden]{grid-template-rows:minmax(0,128px) 80px 64px 84px;align-content:start}#quick{grid-row:3}#mapcard{grid-row:4}body:not(.typing) #music{display:none}}
+@media(min-width:481px) and (max-width:640px) and (max-height:620px){#home,#home[hidden]{grid-template-rows:minmax(0,204px) 76px 84px}#speed{grid-column:1/5}#head{grid-column:1/5;grid-row:1}.places{grid-row:1;grid-column:5/7;grid-template-columns:1fr}#quick{grid-row:2}#mapcard{grid-row:3}}
+@media(max-width:640px) and (max-height:460px){body:not(.typing) #mapcard{display:none}#home,#home[hidden]{grid-template-rows:minmax(0,128px) 80px 64px}
 #picktools{grid-auto-flow:column;gap:10px;top:12px;right:12px}.round{width:52px;height:52px;font-size:26px}#pick .credit{top:72px;left:12px}#pick .net{top:104px;left:12px}#pickbar{padding:10px;bottom:12px}#pickbar p{display:none}#pickbar button{min-height:56px}}
-@media(max-width:480px) and (max-height:250px){#head{display:none}.place{height:68px}}
+@media(min-width:481px) and (max-width:640px) and (max-height:460px){#home,#home[hidden]{grid-template-rows:minmax(0,204px) 76px}}
+@media(max-width:480px) and (max-height:310px){#quick{display:none}#home,#home[hidden]{grid-template-rows:minmax(0,1fr) 68px}}
 @media(prefers-reduced-transparency:reduce){:root{--glass:#1c212c;--solid:#1c212c}[data-theme=light]{--glass:#fff;--solid:#fff}}
 </style>
 </head>
@@ -161,7 +168,7 @@ body #toast,body.nodock #toast{left:12px;right:12px;top:max(12px,env(safe-area-i
       <div class="net" role="status" hidden>지도를 못 받았어요. 아이폰 핫스팟을 확인해 주세요.</div>
       <div id="find"><div id="recent" hidden></div><form id="search"><input id="q" aria-label="목적지" placeholder="목적지 검색" autocomplete="off" enterkeyhint="search"><button class="btn">검색</button></form></div>
     </div>
-    <div class="card none" id="speed"><div id="kmh">–</div><div class="sub" id="unit">속도 정보 없음</div></div>
+    <div class="card none" id="speed"><div id="bigclock"></div><div id="kmh">–</div><div class="sub" id="unit">속도 정보 없음</div></div>
     <a class="card" id="music" href="youtubemusic://"><span class="ic r"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span><span><b>유튜브 뮤직</b><span class="sub">눌러서 음악 열기</span></span></a>
     <div id="quick"><a class="card" data-nav="주유소">주유소</a><a class="card" data-nav="주차장">주차장</a><a class="card" data-nav="휴게소">휴게소</a></div>
     <div class="places">
@@ -243,7 +250,7 @@ $('#toggle').onclick=()=>{const h=$('#home'),a=$('#apps');h.hidden=!h.hidden;a.h
 
 function dock(on){document.body.classList.toggle('nodock',!on);put('dock',on);draw()}
 $('#hide').onclick=()=>dock(false);$('#show').onclick=()=>dock(true);
-const slim=matchMedia('(max-width:480px)');
+const slim=matchMedia('(max-width:640px)');
 const fresh=()=>pos&&Date.now()-at<15000;
 function openSet(){$('#toast').hidden=true;$('#msg').replaceChildren();fillSet();if(!$('#set').open)$('#set').showModal()}
 function fillSet(){for(const k in NAME){const has=!!get(k);$('#s-'+k).textContent=has?'저장됨':'아직 없음';$(`[data-del=${k}]`).hidden=!has;$(`[data-pick=${k}]`).textContent=has?'바꾸기':'위치 정하기'}
@@ -297,7 +304,7 @@ function tick(){
   document.documentElement.dataset.theme=t==='auto'?(h>=7&&h<18?'light':'dark'):t;
   if(watch!==null){$('#gps').textContent=!pos?'찾는 중':fresh()?`±${Math.round(pos.accuracy)}m`:'위치 끊김';if(!fresh())speed(null)}
   $('#gps').classList.toggle('bad',watch===null||!fresh());
-  $('#clock2').textContent=$('#clock3').textContent=$('#clock').textContent;
+  $('#clock2').textContent=$('#clock3').textContent=$('#bigclock').textContent=$('#clock').textContent;
   const g=$('#gps3');g.textContent=watch===null?'위치 켜기':$('#gps').textContent;g.className=watch===null?'off':fresh()?'':'bad';$('#gps2').textContent=watch===null||!fresh()?$('#gps').textContent:'';
   if($('#set').open)fillSet();
 }
