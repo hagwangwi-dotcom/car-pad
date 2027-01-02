@@ -74,6 +74,7 @@ main{flex:1;min-width:0;position:relative}
 #picktools{position:absolute;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));display:grid;gap:16px}
 .round{width:68px;height:68px;border-radius:50%;font-size:32px;line-height:1;display:grid;place-items:center}.round svg{width:30px}
 #pick .net{left:20px;top:56px}#pick .credit{position:absolute;left:20px;top:20px;font-size:13px;padding:6px 12px;border-radius:14px;background:var(--solid);pointer-events:none}
+#pickbar button{white-space:nowrap}#pickok:disabled{background:var(--press);color:var(--sub);box-shadow:none}
 .picking .dock,.picking main{visibility:hidden}.picking #tiles{touch-action:none;cursor:grab}
 .btns{display:flex;gap:8px}.row [data-del]{background:none;color:var(--sub);text-decoration:underline;text-underline-offset:5px}.note+.note{margin-top:-14px}
 #search{display:flex;height:108px;gap:12px;padding:16px;border-radius:32px;background:var(--solid)}
@@ -106,7 +107,7 @@ dialog h2{font-size:28px;margin-bottom:16px}
 #msg{font-size:19px;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}#msg:empty{display:none}
 @media(min-width:821px){#home{grid-template-rows:236px minmax(0,1fr) auto auto}#mapcard{grid-row:1/5;grid-column:1}#speed{grid-row:1;grid-column:2}#music{grid-row:3;grid-column:2}.places{grid-row:4;grid-column:2}}
 @media(max-height:700px){#home{grid-template-rows:190px minmax(0,1fr) auto auto}#kmh{font-size:92px}.place,#search{height:84px}#search{padding:10px}#music{padding:18px}#apps{gap:28px 12px}.ic{width:100px;height:100px}.dock{gap:12px;padding:18px 0 14px}.dock .ic{width:64px;height:64px}}
-@media(max-width:820px){#find,#recent{gap:12px}#recent button{max-width:calc((100% - 96px)/3)}#pickbar{flex-wrap:wrap}#pickbar p{flex:1 0 100%;padding:0 4px 6px}#pickbar button{flex:1}#recent button{padding:0 16px;font-size:17px}body{gap:12px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+@media(max-width:820px){#find,#recent{gap:12px}#recent button{max-width:calc((100% - 96px)/3)}#pickbar{flex-wrap:wrap}#pickbar p{flex:1 0 100%;padding:0 4px 6px}#pickbar button{flex:1;padding:0 16px}#recent button{padding:0 16px;font-size:17px}body{gap:12px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 .dock{width:96px}#toast{left:120px;top:56px;white-space:normal;right:92px;font-size:18px}.dock .ic{width:66px;height:66px}#clock{font-size:25px}#gps{font-size:15px}
 #home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 200px auto;gap:12px}#mapcard{grid-row:1;grid-column:1/3}.places{grid-column:1/3;gap:12px}.place,#search{height:88px}#search{padding:12px}#kmh{font-size:92px}
 #music{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:20px}#music .ic{width:72px;height:72px}#music b{font-size:22px}#music .sub{font-size:17px}
@@ -119,8 +120,8 @@ dialog h2{font-size:28px;margin-bottom:16px}
 #head,#quick,#bigclock{display:none}
 /* 좁은 창: 네이버지도 창 옆에 둘 때. 지도는 빼고, 속도를 못 받으면 그 자리에 시계를 크게 보여준다.
    왼쪽 위에는 아이패드의 창 버튼(⋯)이 겹치므로 글자를 두지 않는다. */
-@media(max-width:640px){
-body{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+@media(max-width:640px),(max-height:500px){
+body{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 body:not(.picking) #tiles,.dock,body #show,body.nodock #show,#apps,#mapcard>:not(#find){display:none!important}
 #home,#home[hidden]{display:grid!important;position:relative;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr) 96px 104px 76px 84px;gap:12px}
 #speed,.places,#music,#mapcard{grid-column:1/7}
@@ -134,8 +135,16 @@ body:not(.picking) #tiles,.dock,body #show,body.nodock #show,#apps,#mapcard>:not
 #mapcard{grid-row:5;position:static}#find{position:static}#search{height:84px;padding:10px}#search .btn{padding:0 20px}#search input{padding:0 12px}
 body:not(.typing) #recent{display:none}#recent{flex-wrap:wrap}#recent button:not(.x){max-width:100%}
 .typing #home{display:block!important;padding-top:44px}.typing #speed,.typing .places,.typing #music,.typing #quick{display:none}
-body #toast,body.nodock #toast{left:12px;right:12px;top:max(12px,env(safe-area-inset-top));font-size:17px;justify-content:space-between;z-index:6}
+body #toast,body.nodock #toast{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));min-height:84px;border-radius:32px;font-size:17px;line-height:1.35;white-space:normal;word-break:keep-all;justify-content:space-between;z-index:6}#toast .undo{flex:none;padding:0 16px}body.picking #toast{right:100px;min-height:68px}
+#set[open]{display:flex;flex-direction:column;padding:0 24px 24px}#set>*{flex:none}
+#set h2{order:-2;position:sticky;top:0;z-index:1;margin:0 -24px;padding:0 24px;height:84px;line-height:84px;background:#262c3a}[data-theme=light] #set h2{background:#f6f8fb}
+#set #closeset{order:-1;position:sticky;top:12px;z-index:2;width:auto;min-height:60px;margin:-72px 0 12px;align-self:flex-end}
 }
+/* 높이가 낮으면 위 칸의 숫자를 키우려고 단위를 옆에 두고, 위치 켜기 버튼이 있을 때는 시계를 왼쪽으로 비킨다. */
+@media(max-width:640px) and (max-height:620px),(max-height:500px){
+#speed:not(.none){flex-direction:row;align-items:baseline;align-content:center;flex-wrap:wrap;gap:0 8px;padding:34px 12px 16px}#speed:not(.none) #kmh{font-size:min(126px,34cqw,92cqh)}
+#home:has(#gps3.off) #head{top:12px;right:12px;height:44px}#gps3.off{height:44px}
+#home:has(#gps3.off) #speed.none{padding-right:124px}#home:has(#gps3.off) #speed.none #bigclock{font-size:min(120px,36cqw,56cqh)}}
 /* 짧은 창: 아래가 음악 창에 덮여도 되도록 중요한 것을 위쪽에 고정 크기로 모은다. */
 @media(max-width:640px) and (max-height:620px){#home,#home[hidden]{grid-template-rows:minmax(0,128px) 80px 64px 84px;align-content:start}#quick{grid-row:3}#mapcard{grid-row:4}body:not(.typing) #music{display:none}}
 @media(min-width:481px) and (max-width:640px) and (max-height:620px){#home,#home[hidden]{grid-template-rows:minmax(0,204px) 76px 84px}#speed{grid-column:1/5}#head{grid-column:1/5;grid-row:1}.places{grid-row:1;grid-column:5/7;grid-template-columns:1fr}#quick{grid-row:2}#mapcard{grid-row:3}}
@@ -144,6 +153,9 @@ body #toast,body.nodock #toast{left:12px;right:12px;top:max(12px,env(safe-area-i
 #picktools{grid-auto-flow:column;gap:10px;top:12px;right:12px}.round{width:52px;height:52px;font-size:26px}#pick .credit{top:72px;left:12px}#pick .net{top:104px;left:12px}#pickbar{padding:10px;bottom:12px}#pickbar p{display:none}#pickbar button{min-height:56px}}
 @media(min-width:481px) and (max-width:640px) and (max-height:425px){#home,#home[hidden]{grid-template-rows:minmax(0,204px) 76px}}
 @media(max-width:480px) and (max-height:310px){#quick{display:none}#home,#home[hidden]{grid-template-rows:minmax(0,1fr) 68px}}
+/* 가로로 돌린 아이폰 */
+@media(min-width:641px) and (max-height:500px){#home,#home[hidden]{grid-template-rows:minmax(0,1fr) 64px 76px}#speed{grid-row:1;grid-column:1/4}#head{right:calc(50% + 20px)}#home:has(#gps3.off) #head{right:calc(50% + 18px)}.places{grid-row:1;grid-column:4/7}#quick{grid-row:2}#mapcard{grid-row:3;grid-column:1/7}#search{height:76px;padding:6px 8px}body #toast,body.nodock #toast{min-height:76px}body.picking #toast{right:260px;min-height:60px}body:not(.typing) #music{display:none}
+#picktools{grid-auto-flow:column;gap:10px}#pickbar{padding:12px;flex-wrap:nowrap}#pickbar p{flex:1;padding:0 8px}#pickbar button{flex:none}}
 @media(prefers-reduced-transparency:reduce){:root{--glass:#1c212c;--solid:#1c212c}[data-theme=light]{--glass:#fff;--solid:#fff}}
 </style>
 </head>
@@ -202,7 +214,7 @@ body #toast,body.nodock #toast{left:12px;right:12px;top:max(12px,env(safe-area-i
   <div class="row"><div>회사<div class="sub" id="s-work"></div></div><div class="btns"><button data-del="work">삭제</button><button data-pick="work">위치 정하기</button></div></div>
   <div class="row"><label for="theme">화면 색</label><select id="theme"><option value="auto">시간에 맞춤</option><option value="dark">어둡게</option><option value="light">밝게</option></select></div>
   <div class="row"><div>위치 상태<div class="sub" id="s-gps"></div></div><button id="on2">위치 켜기</button></div>
-  <p class="note">집과 회사, 최근 검색어는 이 아이패드에만 저장돼요. 지도 그림은 OpenStreetMap에서 받아와요.</p>
+  <p class="note">집과 회사, 최근 검색어는 이 기기에만 저장돼요. 지도 그림은 OpenStreetMap에서 받아와요.</p>
   <p class="note">조작은 차를 세우고 하세요.</p>
   <button class="btn" id="closeset">닫기</button>
 </dialog>
@@ -227,17 +239,33 @@ function recent(){
 }
 // 키보드에 가리지 않게 입력하는 동안 검색창을 위로 옮긴다. 버튼을 누르는 중에 움직이지 않게 조금 늦게 되돌린다.
 let typing=0;
-$('#q').onfocus=()=>{clearTimeout(typing);document.body.classList.add('typing')};
-$('#q').onblur=()=>{typing=setTimeout(()=>document.body.classList.remove('typing'),250)};
+$('#q').onfocus=()=>{clearTimeout(typing);document.body.classList.add('typing');placeToast()};
+$('#q').onblur=()=>{typing=setTimeout(()=>{document.body.classList.remove('typing');placeToast()},250)};
 let sayT=0;
 function say(text,undo){
   clearTimeout(sayT);const inSet=$('#set').open,box=inSet?$('#msg'):$('#toast');
   box.replaceChildren(Object.assign(document.createElement('span'),{textContent:text}));
   if(undo){const b=Object.assign(document.createElement('button'),{className:'undo',textContent:'되돌리기'});b.onclick=()=>{undo();fillSet();say('되돌렸어요.')};box.append(b)}
-  if(!inSet){box.style.paddingRight=undo?'':'26px';box.hidden=false}
+  if(!inSet){box.style.paddingRight=undo?'':'26px';box.hidden=false;placeToast()}
   sayT=setTimeout(()=>{$('#toast').hidden=true;$('#msg').replaceChildren()},undo?10000:4000);
 }
+// 좁은 창에서는 시계와 집 버튼을 가리지 않게 검색창 자리에, 위치를 정하는 중에는 핀을 가리지 않게 위쪽에 띄운다.
+function placeToast(){
+  const t=$('#toast'),f=$('#search').getBoundingClientRect();let top='',bottom='';
+  if(slim.matches){if(pick)top='56px';else if(document.body.classList.contains('typing'))top=$('#find').getBoundingClientRect().bottom+12+'px';else if(f.height)top=f.top+'px';else{top='auto';bottom='12px'}}
+  t.style.top=top;t.style.bottom=bottom;
+}
 function setPlace(k,v,text){const old=get(k);if(put(k,v))say(text,()=>put(k,old));else say('저장하지 못했어요.');fillSet()}
+// 짧게 누르면 길 안내, 길게 누르면 위치 바꾸기.
+let holdT=0,held=false;
+all('[data-place]').forEach(b=>{
+  b.onpointerdown=()=>{held=false;clearTimeout(holdT);holdT=setTimeout(()=>{held=true;startPick(b.dataset.place)},600)};
+  b.onpointercancel=b.onpointerleave=()=>clearTimeout(holdT);
+  b.oncontextmenu=e=>e.preventDefault();
+});
+// 길게 누른 손가락을 뗄 때 그 자리에 새로 나온 저장 버튼이 눌리지 않게 막는다.
+for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>{clearTimeout(holdT);setTimeout(()=>held=false,400)},true);
+addEventListener('click',e=>{if(held){held=false;e.preventDefault();e.stopPropagation()}},true);
 all('[data-place]').forEach(b=>b.onclick=()=>{
   const k=b.dataset.place,p=get(k);
   if(!p)return startPick(k);
@@ -251,18 +279,19 @@ $('#toggle').onclick=()=>{const h=$('#home'),a=$('#apps');h.hidden=!h.hidden;a.h
 
 function dock(on){document.body.classList.toggle('nodock',!on);put('dock',on);draw()}
 $('#hide').onclick=()=>dock(false);$('#show').onclick=()=>dock(true);
-const slim=matchMedia('(max-width:640px)');
+const slim=matchMedia('(max-width:640px),(max-height:500px)');
 const fresh=()=>pos&&Date.now()-at<15000;
 function openSet(){$('#toast').hidden=true;$('#msg').replaceChildren();fillSet();if(!$('#set').open)$('#set').showModal()}
 function fillSet(){for(const k in NAME){const has=!!get(k);$('#s-'+k).textContent=has?'저장됨':'아직 없음';$(`[data-del=${k}]`).hidden=!has;$(`[data-pick=${k}]`).textContent=has?'바꾸기':'위치 정하기'}
   $('#on2').hidden=watch!==null;
-  $('#s-gps').textContent=watch===null?(denied?'막혀 있어요. 아이패드 설정의 위치 서비스에서 허용해 주세요':'꺼져 있어요'):!pos?'찾고 있어요':`오차 약 ${Math.round(pos.accuracy)}m · ${Math.round((Date.now()-at)/1000)}초 전`}
+  $('#s-gps').textContent=watch===null?(denied?'막혀 있어요. 이 기기 설정의 위치 서비스에서 허용해 주세요':'꺼져 있어요'):!pos?'찾고 있어요':`오차 약 ${Math.round(pos.accuracy)}m · ${Math.round((Date.now()-at)/1000)}초 전`}
 $('#openset').onclick=()=>openSet();$('#closeset').onclick=()=>$('#set').close();
 all('[data-del]').forEach(b=>b.onclick=()=>setPlace(b.dataset.del,null,NAME[b.dataset.del]+' 위치를 삭제했어요.'));
 all('[data-pick]').forEach(b=>b.onclick=()=>startPick(b.dataset.pick));
 
 // 지도에서 위치 정하기
-let pick=null,fromSet=false;
+let pick=null,fromSet=false,wantHere=false;
+const SAVEZ=16;
 // 지도 글자가 거치 거리에서도 읽히게 256px 그림을 360px로 키워 보여준다.
 const T=360;
 const world=(lat,lng,z)=>{const n=2**z*T,q=Math.sin(lat*Math.PI/180);return [(lng+180)/360*n,(.5-Math.log((1+q)/(1-q))/(4*Math.PI))*n]};
@@ -270,16 +299,17 @@ const geo=(x,y,z)=>{const n=2**z*T;return {lat:Math.atan(Math.sinh(Math.PI*(1-2*
 function startPick(k){
   const p=get(k);fromSet=$('#set').open;if(fromSet)$('#set').close();$('#toast').hidden=true;
   pick=p?{...p,z:17}:pos?{lat:pos.latitude,lng:pos.longitude,z:16}:{lat:37.5665,lng:126.978,z:11};pick.k=k;
-  $('#picktext').textContent=`지도를 움직여 핀 끝을 ${NAME[k]}에 맞춰 주세요.`;
-  document.body.classList.add('picking');$('#pick').hidden=false;$('#tiles').hidden=false;$('#here').hidden=!pos;draw();
+  wantHere=false;
+  document.body.classList.add('picking');$('#pick').hidden=false;$('#tiles').hidden=false;draw();
 }
 function endPick(){
-  pick=null;fingers.clear();document.body.classList.remove('picking');$('#pick').hidden=true;$('#tiles').hidden=$('#home').hidden;
+  pick=null;wantHere=false;$('#toast').hidden=true;fingers.clear();document.body.classList.remove('picking');$('#pick').hidden=true;$('#tiles').hidden=$('#home').hidden;
   if(!pos)$('#tiles').replaceChildren();netBad(false);draw();if(fromSet)openSet();
 }
 $('#pickno').onclick=endPick;
-$('#pickok').onclick=()=>{const {k,lat,lng}=pick;endPick();setPlace(k,{lat,lng},NAME[k]+' 위치를 저장했어요.')};
-$('#here').onclick=()=>{if(pos){pick.lat=pos.latitude;pick.lng=pos.longitude;pick.z=Math.max(16,pick.z);draw()}};
+$('#pickok').onclick=()=>{const {k,lat,lng}=pick,first=!get(k);endPick();setPlace(k,{lat,lng},NAME[k]+' 위치를 저장했어요.'+(first?' 길게 누르면 바꿀 수 있어요.':''))};
+function goHere(){wantHere=false;pick.lat=pos.latitude;pick.lng=pos.longitude;pick.z=Math.max(SAVEZ,pick.z);$('#toast').hidden=true;draw()}
+$('#here').onclick=()=>{if(pos)return goHere();wantHere=true;say('현재 위치를 찾고 있어요.');start();awake()};
 const pickZoom=d=>{pick.z=Math.min(18,Math.max(7,pick.z+d));draw()};
 all('[data-pz]').forEach(b=>b.onclick=()=>pickZoom(+b.dataset.pz));
 const fingers=new Map();let gap=0;
@@ -310,6 +340,8 @@ function tick(){
   if($('#set').open)fillSet();
 }
 function draw(){
+  if(pick){const ok=pick.z>=SAVEZ,b=$('#pickok');b.disabled=!ok;b.textContent=ok?'여기로 저장':'확대 후 저장';
+    $('#picktext').textContent=ok?`지도를 움직여 핀 끝을 ${NAME[pick.k]}에 맞춰 주세요.`:`지도를 확대해 ${NAME[pick.k]}을 찾아 주세요.`.replace('회사을','회사를')}
   if(!pick&&(!pos||$('#home').hidden||slim.matches))return;
   const box=$('#tiles'),w=box.clientWidth,h=box.clientHeight,c=$('#mapcard').getBoundingClientRect(),z=pick?pick.z:zoom,n=2**z,keep=new Set();
   const [px,py]=pick?world(pick.lat,pick.lng,z):world(pos.latitude,pos.longitude,z);
@@ -332,11 +364,12 @@ function start(){
   watch=navigator.geolocation.watchPosition(p=>{
     denied=false;pos=p.coords;at=Date.now();put('gps',true);
     if(pos.heading!=null&&!isNaN(pos.heading))heading=pos.heading;
-    speed(pos.speed);
+    speed(pos.speed);if(pick&&wantHere)goHere();
     $('#ask').hidden=true;['#me','#credit','#zoom'].forEach(s=>$(s).hidden=false);tick();draw();
   },e=>{if(pos)return;
-    if(e.code===1){denied=true;navigator.geolocation.clearWatch(watch);watch=null;put('gps',false);$('#gps').textContent='위치 꺼짐';tick();if(slim.matches)say('아이패드 설정에서 위치를 허용해 주세요.')}
-    $('#askmsg').textContent=e.code===1?'위치가 막혀 있어요. 아이패드 설정의 위치 서비스에서 허용해 주세요.':'위치를 찾지 못했어요. 아이폰 핫스팟 연결을 확인해 주세요.'
+    if(e.code===1){denied=true;navigator.geolocation.clearWatch(watch);watch=null;put('gps',false);$('#gps').textContent='위치 꺼짐';tick();if(slim.matches||pick)say('이 기기의 설정에서 위치를 허용해 주세요.')}
+    $('#askmsg').textContent=e.code===1?'위치가 막혀 있어요. 이 기기 설정의 위치 서비스에서 허용해 주세요.':'위치를 찾지 못했어요. 아이폰 핫스팟 연결을 확인해 주세요.';
+    if(pick&&wantHere&&e.code!==1)say('위치를 찾지 못했어요. 지도를 움직여 찾아 주세요.');wantHere=false
   },{enableHighAccuracy:true,maximumAge:0,timeout:20000});tick();
 }
 $('#gps3').onclick=()=>{if(watch===null){start();awake()}};
@@ -346,7 +379,7 @@ async function awake(){try{if(navigator.wakeLock&&(!lock||lock.released))lock=aw
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();tick();if(watch!==null)start()}});
 document.addEventListener('pointerdown',awake);
 // 아이패드 Safari는 viewport의 확대 금지를 무시할 수 있어 두 손가락 확대를 직접 막는다. 위치 정하기 지도의 확대는 따로 처리한다.
-for(const t of ['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});addEventListener('resize',draw);
+for(const t of ['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});addEventListener('resize',()=>{draw();placeToast()});
 if(get('dock')===false)document.body.classList.add('nodock');
 recent();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 tick();setInterval(tick,1000);awake();if(get('gps'))start();
